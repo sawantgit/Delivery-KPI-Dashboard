@@ -1,76 +1,57 @@
 # Project 1 — Delivery KPI Dashboard
 
-Builds the three KPIs a supply chain Assistant Manager reports on daily — **OTIF (On-Time-In-Full)**,
-**average delivery time**, and **delay rate by region** — from raw order-level data, then exports
-a pivot-ready Excel dashboard.
+Analyzes a 180,000+ row e-commerce logistics dataset to build the three KPIs a
+Supply Chain Assistant Manager would report on daily: **OTIF (On-Time-In-Full)**,
+**average delivery time**, and **delay rate by category** — then exports the
+results into a pivot-ready Excel dashboard.
 
-## What you'll learn
+## Key Finding
 
-- Cleaning a real, messy 180k-row dataset with pandas
-- Turning raw columns into business KPIs
-- Segmenting a metric by dimension (region, shipping mode) to find where a problem concentrates
-- Exporting analysis into a stakeholder-ready Excel file
+Delivery performance issues are **network-wide, not regional**:
 
-## Step 1 — Get the dataset
+- OTIF ranges only from **43.7% (South Asia)** to **51.2% (Canada)** across all
+  22 regions — a narrow 7.5-point spread, meaning even the best-performing
+  region is barely above half.
+- Delay rate exceeds **59% in every single product category**, not just a weak
+  handful.
 
-1. Create a free Kaggle account if you don't have one.
-2. Download **DataCoSupplyChainDataset.csv** from:
-   https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis
-3. Place it in `data/DataCoSupplyChainDataset.csv` (this folder is gitignored — don't commit raw data).
+This pattern points to a systemic scheduling or fulfillment issue rather than
+one broken region or product line — the kind of insight a KPI dashboard should
+surface before anyone starts investigating root causes.
 
-> Note: the CSV needs `encoding='latin-1'` when you load it with pandas — it isn't UTF-8.
+## What's in this repo
 
-## Step 2 — Set up your environment
-
-```bash
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Or skip local setup entirely and paste `kpi_analysis.py` into a Google Colab notebook —
-upload the CSV there instead of using a local `data/` folder.
-
-## Step 3 — Understand the key columns
-
-| Column | What it means |
+| File | Description |
 |---|---|
-| `Days for shipping (real)` | Actual days the delivery took |
-| `Days for shipment (scheduled)` | Promised/planned days |
-| `Late_delivery_risk` | 1 = delivered late, 0 = on time |
-| `Delivery Status` | e.g. "Late delivery", "Shipping on time", "Shipping canceled" |
-| `Order Region` / `Market` | Where the order shipped to |
-| `Shipping Mode` | Standard Class, First Class, Second Class, Same Day |
+| `kpi_analysis.py` | Python script: loads, cleans, and analyzes the dataset; computes all 3 KPIs |
+| `kpi_charts.png` | Bar chart visualization of all 3 KPIs side by side |
+| `dashboard.xlsx` | Final Excel dashboard with PivotTables, charts, and conditional formatting |
+| `dashboard_data.xlsx` | Raw KPI output (3 sheets) exported directly from the Python script |
+| `requirements.txt` | Python libraries needed to run the script |
 
-## Step 4 — Run the analysis
+## Dataset
 
-Open `kpi_analysis.py`. It's structured in labeled sections with `# TODO` markers —
-fill each one in yourself; the formula or logic you need is in the comment above it.
-Run it section by section (or cell by cell if you move it into a notebook) so you can
-see each KPI as you build it.
+[DataCo Smart Supply Chain Dataset](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
+(Kaggle) — ~180,000 order records with shipping mode, scheduled vs. actual
+delivery days, region, category, and delivery status. Not included in this
+repo (see `.gitignore`) — download it separately from the link above to
+re-run the analysis.
+
+## How the KPIs are calculated
+
+- **OTIF %** — `1 - Late_delivery_risk`, averaged by region
+- **Avg delivery time** — `Days for shipping (real)`, averaged by shipping mode
+- **Delay rate %** — flags an order delayed when `Days for shipping (real) > Days for shipment (scheduled)`, averaged by category
+
+## Tech stack
+
+Python, pandas, Matplotlib, Excel (PivotTables, conditional formatting)
+
+## How to run
 
 ```bash
+pip install -r requirements.txt
 python kpi_analysis.py
 ```
 
-## Step 5 — Build the Excel dashboard
-
-The script's last section exports three cleaned summary tables to `dashboard_data.xlsx`
-(one sheet per KPI breakdown). Open that file in Excel and:
-
-1. Select each sheet's data → **Insert → PivotTable**.
-2. Build one pivot per KPI: OTIF % by region, average delivery days by shipping mode, delay rate by category.
-3. Add a bar or line chart next to each pivot.
-4. Add conditional formatting (red/green scale) on the OTIF % column to flag weak regions at a glance.
-5. Save as `dashboard.xlsx` in this folder — that's your portfolio deliverable.
-
-## Step 6 — Write up your findings
-
-Add a short "Findings" section to the bottom of this README once you've run the analysis:
-which region/shipping mode had the worst OTIF, and by how much. Two or three sentences is enough —
-this is what you'll actually talk about in an interview.
-
-## Findings
-
-_(fill this in after you run the analysis — e.g. "Region X had an OTIF of Y%,
-Z points below the network average, concentrated in Standard Class shipments.")_
+This regenerates `kpi_charts.png` and `dashboard_data.xlsx` from the raw dataset.
