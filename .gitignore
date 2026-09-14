@@ -1,0 +1,18 @@
+# Data (download separately per README — keep the repo light)
+*.csv
+data/*.csv
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.env
+
+# Excel temp files
+~$*.xlsx
+
+# OS
+.DS_Store
+Thumbs.db
