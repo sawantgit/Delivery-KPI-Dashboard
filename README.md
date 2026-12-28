@@ -26,6 +26,7 @@ surface before anyone starts investigating root causes.
 | `kpi_charts.png` | Bar chart visualization of all 3 KPIs side by side |
 | `dashboard.xlsx` | Saved KPI results, one sheet per KPI (3 sheets) |
 | `requirements.txt` | Python libraries needed to run the script |
+| `tests/` | Checks the KPIs on six made-up order lines |
 
 ## Dataset
 
@@ -50,6 +51,8 @@ Python, pandas, Matplotlib, openpyxl (Excel export)
 ```bash
 pip install -r requirements.txt
 python kpi_analysis.py
+python -m pytest
 ```
 
 This regenerates `kpi_charts.png` and `dashboard_data.xlsx` from the raw dataset.
+The tests use their own small data, so they run without the download.
