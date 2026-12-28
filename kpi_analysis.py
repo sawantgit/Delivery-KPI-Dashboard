@@ -1,13 +1,8 @@
 """
 Delivery KPI Dashboard
 ----------------------
-Builds OTIF, average delivery time, and delay-rate-by-region KPIs from the
-DataCo Smart Supply Chain dataset.
-
-This file is a GUIDED SCAFFOLD, not a finished script — sections marked
-# TODO are for you to fill in. The formula/logic you need is in the comment
-above each one. Run it section by section (or paste into a notebook) so you
-can see each KPI take shape.
+Builds on-time rate (labelled OTIF) by region, average delivery time by shipping mode
+and delay rate by product category from the DataCo Smart Supply Chain dataset.
 """
 
 import pandas as pd

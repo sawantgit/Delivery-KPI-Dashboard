@@ -3,17 +3,16 @@
 Analyzes a 180,000+ row e-commerce logistics dataset to build the three KPIs a
 Supply Chain Assistant Manager would report on daily: **OTIF (On-Time-In-Full)**,
 **average delivery time**, and **delay rate by category** — then exports the
-results into a pivot-ready Excel dashboard.
+results to an Excel workbook.
 
 ## Key Finding
 
 Delivery performance issues are **network-wide, not regional**:
 
-- OTIF ranges only from **43.7% (South Asia)** to **51.2% (Canada)** across all
-  22 regions — a narrow 7.5-point spread, meaning even the best-performing
-  region is barely above half.
-- Delay rate exceeds **59% in every single product category**, not just a weak
-  handful.
+- OTIF ranges only from **42.0% (Central Africa)** to **51.2% (Canada)** across all
+  23 regions, a 9.2-point spread. Even the best region is barely above half.
+- Delay rate ranges from **49.8% to 68.9%** across 50 product categories, and 37 of
+  them are above 59%.
 
 This pattern points to a systemic scheduling or fulfillment issue rather than
 one broken region or product line — the kind of insight a KPI dashboard should
@@ -25,8 +24,7 @@ surface before anyone starts investigating root causes.
 |---|---|
 | `kpi_analysis.py` | Python script: loads, cleans, and analyzes the dataset; computes all 3 KPIs |
 | `kpi_charts.png` | Bar chart visualization of all 3 KPIs side by side |
-| `dashboard.xlsx` | Final Excel dashboard with PivotTables, charts, and conditional formatting |
-| `dashboard_data.xlsx` | Raw KPI output (3 sheets) exported directly from the Python script |
+| `dashboard.xlsx` | Saved KPI results, one sheet per KPI (3 sheets) |
 | `requirements.txt` | Python libraries needed to run the script |
 
 ## Dataset
@@ -39,13 +37,13 @@ re-run the analysis.
 
 ## How the KPIs are calculated
 
-- **OTIF %** — `1 - Late_delivery_risk`, averaged by region
+- **OTIF %** — `1 - Late_delivery_risk`, averaged by region. This checks lateness only (not "in full"), and canceled orders count as on time
 - **Avg delivery time** — `Days for shipping (real)`, averaged by shipping mode
 - **Delay rate %** — flags an order delayed when `Days for shipping (real) > Days for shipment (scheduled)`, averaged by category
 
 ## Tech stack
 
-Python, pandas, Matplotlib, Excel (PivotTables, conditional formatting)
+Python, pandas, Matplotlib, openpyxl (Excel export)
 
 ## How to run
 
