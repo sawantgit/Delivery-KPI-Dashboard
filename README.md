@@ -11,7 +11,7 @@ Delivery performance issues are **network-wide, not regional**:
 
 - OTIF ranges only from **42.0% (Central Africa)** to **51.2% (Canada)** across all
   23 regions, a 9.2-point spread. Even the best region is barely above half.
-- Delay rate ranges from **49.8% to 68.9%** across 50 product categories, and 37 of
+- Delay rate ranges from **49.8% to 68.9%** across 50 product categories, and 13 of
   them are above 59%.
 
 This pattern points to a systemic scheduling or fulfillment issue rather than
@@ -30,7 +30,7 @@ surface before anyone starts investigating root causes.
 ## Dataset
 
 [DataCo Smart Supply Chain Dataset](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis)
-(Kaggle) — ~180,000 order records with shipping mode, scheduled vs. actual
+(Kaggle) — ~180,000 order lines with shipping mode, scheduled vs. actual
 delivery days, region, category, and delivery status. Not included in this
 repo (see `.gitignore`) — download it separately from the link above to
 re-run the analysis.
